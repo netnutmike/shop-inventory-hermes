@@ -1,0 +1,44 @@
+inventree:
+  # Your InvenTree instance
+  host: http://inventory.internal
+  api_token: ${INVENTREE_API_TOKEN}
+  username: your-hermes-user
+  timeout: 30
+
+email:
+  # Gmail order mining
+  gmail_credentials: ~/.config/gmail-credentials.json
+  search_query: "from:order-confirmation@amazon.com OR from:order@mouser.com"
+  lookback_days: 1
+  
+telegram:
+  # Notifications & decision queue
+  bot_token: ${TELEGRAM_BOT_TOKEN}
+  chat_id: ${TELEGRAM_CHAT_ID}
+  notify_on_decision: true
+  notify_on_complete: true
+  notify_on_error: true
+
+automation:
+  # Scheduling
+  nightly_hour: 2
+  nightly_minute: 0
+  
+  # Features
+  po_creation_enabled: true
+  decision_queue_enabled: true
+  backfill_keywords: true
+  image_attachment: true
+
+shop:
+  # Your shop info
+  name: "Electronics Bench"
+  sites:
+    - name: Home
+      location_prefix: A
+      address: "Home Electronics Bench"
+      drawer_wall_size: 36  # 6x6 wall of drawers
+    - name: Shop
+      location_prefix: B
+      address: "CNC Shop (remote site)"
+      drawer_wall_size: 24
